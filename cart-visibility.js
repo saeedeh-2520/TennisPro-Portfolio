@@ -1,0 +1,1 @@
+document.addEventListener('DOMContentLoaded',()=>setTimeout(()=>{const b=document.querySelector('.top [data-go=cart]');const a=document.querySelector('.top .outline:not([data-go=cart])');const visible=!!a&&!a.textContent.includes('ورود');if(b){b.hidden=!visible;b.style.setProperty('display',visible?'flex':'none','important')}},500));

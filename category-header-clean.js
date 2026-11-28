@@ -1,0 +1,1 @@
+(()=>{function clean(){document.querySelectorAll('header a').forEach(a=>{const h=(a.getAttribute('href')||'').toLowerCase();const t=(a.textContent||'').replace(/\s/g,'');if(h.includes('manager.html')||h.includes('product-admin.html')||t.includes('پنل مدیرکل')||t.includes('همه محصولات'))a.remove()})} [0,300,1000,2000].forEach(t=>setTimeout(clean,t))})();

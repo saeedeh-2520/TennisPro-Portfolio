@@ -1,0 +1,20 @@
+/* Keep every header navigation item visually consistent. */
+.top nav button[data-go="tennis"] {
+  display: inline-block !important;
+  min-height: 0 !important;
+  padding: 0 !important;
+  background: none !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  color: var(--ink) !important;
+  font-weight: 700 !important;
+  white-space: normal !important;
+}
+
+.top nav button[data-go="tennis"]:hover,
+.top nav button[data-go="tennis"]:focus-visible {
+  background: none !important;
+  color: var(--ink) !important;
+  outline: none !important;
+}

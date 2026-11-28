@@ -1,0 +1,137 @@
+
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>ورود و ثبت‌نام | TennisPro</title>
+  <link rel="stylesheet" href="prototype.css?v=showcase1">
+
+  <style>
+    body{min-height:100vh;display:grid;place-items:center;padding:20px;background:#f4f6f6}
+    .auth-card{width:min(520px,100%);background:#fff;border:1px solid #dce3e5;border-radius:20px;padding:30px;box-shadow:0 18px 50px #071b3220}
+    .auth-card h1{margin:12px 0}
+    .auth-card p{line-height:1.9}
+    .auth-tabs{display:flex;gap:8px;margin:22px 0}
+    .auth-tabs button{flex:1;padding:11px;border:1px solid #dce3e5;border-radius:10px;background:#f7f9fa;cursor:pointer}
+    .auth-tabs button.active{background:#0b2942;color:#fff;border-color:#0b2942}
+    .auth-field{display:block;margin:14px 0;font-weight:600}
+    .auth-field input{display:block;width:100%;margin-top:7px;padding:12px;border:1px solid #cbd8df;border-radius:10px;font:inherit}
+    .password-wrap{position:relative;margin-top:7px}
+    .password-wrap input{margin-top:0;padding-left:48px}
+    .password-toggle{
+      position:absolute;
+      left:8px;
+      top:50%;
+      transform:translateY(-50%);
+      width:34px;
+      height:34px;
+      display:grid;
+      place-items:center;
+      border:0;
+      background:transparent;
+      color:#64748b;
+      cursor:pointer;
+      border-radius:7px;
+    }
+    .password-toggle:hover{background:#f1f5f9;color:#0b2942}
+    .password-toggle:focus-visible{outline:2px solid #0b2942;outline-offset:2px}
+    .password-toggle svg{width:21px;height:21px}
+    .password-toggle .eye-off{display:none}
+    .password-toggle[aria-pressed="true"] .eye{display:none}
+    .password-toggle[aria-pressed="true"] .eye-off{display:block}
+    .auth-actions{display:grid;gap:10px;margin-top:18px}
+    .auth-actions button,.auth-actions a{width:100%;text-align:center;justify-content:center}
+    .auth-error{color:#b42318;min-height:24px}
+    .auth-note{font-size:12px;color:#64748b;background:#f3f7f8;padding:12px;border-radius:10px}
+  </style>
+
+  <script src="demo-api.js?v=1"></script>
+  <script defer src="auth-client.js?v=1"></script>
+</head>
+
+<body>
+  <main class="auth-card">
+    <div class="brand"><b>●</b> TENNIS<i>PRO</i></div>
+    <p class="eyebrow">SHOWCASE DEMO ACCOUNT</p>
+
+    <h1 id="auth-title">ورود به حساب کاربری</h1>
+
+    <p>برای آزمایش امکانات حساب کاربری، می‌توانید یک حساب نمایشی بسازید. اطلاعات فقط در مرورگر فعلی ذخیره می‌شوند.</p>
+
+    <div class="auth-tabs">
+      <button type="button" class="active" data-auth-mode="login">ورود</button>
+      <button type="button" data-auth-mode="register">ثبت‌نام</button>
+    </div>
+
+    <form id="auth-form" novalidate>
+      <label class="auth-field" id="auth-name-wrap" hidden>
+        نام و نام خانوادگی
+        <input id="auth-name" autocomplete="name" maxlength="80">
+      </label>
+
+      <label class="auth-field">
+        ایمیل
+        <input id="auth-email" type="email" autocomplete="email" required maxlength="160" placeholder="name@example.com">
+      </label>
+
+      <label class="auth-field">
+        رمز عبور
+
+        <div class="password-wrap">
+          <input id="auth-password" type="password" autocomplete="current-password" required minlength="6" maxlength="128">
+
+          <button
+            type="button"
+            class="password-toggle"
+            id="password-toggle"
+            aria-label="نمایش رمز عبور"
+            aria-pressed="false"
+            title="نمایش رمز عبور">
+
+            <svg class="eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/>
+              <circle cx="12" cy="12" r="3"/>
+            </svg>
+
+            <svg class="eye-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m3 3 18 18"/>
+              <path d="M10.6 10.6a2 2 0 0 0 2.8 2.8"/>
+              <path d="M9.9 5.2A10.8 10.8 0 0 1 12 5c6.4 0 10 7 10 7a15.8 15.8 0 0 1-4 4.7"/>
+              <path d="M6.2 6.2C3.5 8 2 12 2 12s3.6 7 10 7a10.5 10.5 0 0 0 3-.4"/>
+            </svg>
+          </button>
+        </div>
+      </label>
+
+      <p class="auth-error" id="auth-error" role="alert"></p>
+
+      <div class="auth-actions">
+        <button class="primary lime" type="submit" id="auth-submit">ورود</button>
+        <a class="outline" href="customer.html#home">بازگشت به فروشگاه</a>
+      </div>
+    </form>
+
+    <p class="auth-note">این حساب واقعی نیست. از رمز عبور واقعی یا اطلاعات شخصی حساس استفاده نکنید. ورود و ثبت‌نام صرفاً نمایشی و سمت مرورگر است.</p>
+  </main>
+
+  <script>
+    const passwordInput = document.getElementById('auth-password');
+    const passwordToggle = document.getElementById('password-toggle');
+
+    passwordToggle.addEventListener('click', () => {
+      const isVisible = passwordInput.type === 'text';
+
+      passwordInput.type = isVisible ? 'password' : 'text';
+      passwordToggle.setAttribute('aria-pressed', String(!isVisible));
+
+      passwordToggle.setAttribute(
+        'aria-label',
+        isVisible ? 'نمایش رمز عبور' : 'مخفی کردن رمز عبور'
+      );
+
+      passwordToggle.title = isVisible ? 'نمایش رمز عبور' : 'مخفی کردن رمز عبور';
+    });
+  </script>
+</body>
+</html>

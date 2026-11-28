@@ -1,0 +1,35 @@
+# Environment and secrets
+.env
+.env.*
+*.key
+*.pem
+
+# Databases
+*.sqlite
+*.sqlite3
+*.sqlite3-*
+*.db
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+
+# IDE and editor
+.idea/
+.vscode/
+
+# Logs and system files
+*.log
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Legacy files and old exports
+old/
+data/
+
+# Local uploads
+uploads/
