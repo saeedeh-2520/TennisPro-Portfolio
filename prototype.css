@@ -219,3 +219,8 @@
     background: #f1f7e3 !important;
   }
 }
+@media (min-width: 901px) {
+  .catalog:has(> .filter[hidden]) {
+    grid-template-columns: 1fr;
+  }
+}
