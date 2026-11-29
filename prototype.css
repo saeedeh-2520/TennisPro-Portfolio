@@ -171,3 +171,51 @@
   .product-modal__card h2 { font-size: 21px; }
   .product-modal__card .form-pair { grid-template-columns: 1fr; }
 }
+/* TennisPro public demo: mobile menu position, order and alignment */
+@media (max-width: 700px) {
+  .top nav {
+    right: auto !important;
+    left: 10px !important;
+    width: min(220px, calc(100vw - 24px)) !important;
+    max-height: 60vh !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    box-sizing: border-box !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+  }
+
+  /* ترتیب گزینه‌ها بر اساس ترتیب فعلی در عکس */
+  .top nav button:nth-of-type(2) { order: 1; } /* خانه */
+  .top nav button:nth-of-type(4) { order: 2; } /* محصولات */
+  .top nav button:nth-of-type(3) { order: 3; } /* درباره تنیس */
+  .top nav button:nth-of-type(6) { order: 4; } /* درباره ما */
+  .top nav button:nth-of-type(7) { order: 5; } /* تماس */
+  .top nav button:nth-of-type(5) { order: 6; } /* خدمات */
+  .top nav button:nth-of-type(1) { order: 7; } /* سفارش‌های نمایشی */
+
+  .top nav button {
+    display: flex !important;
+    width: 100% !important;
+    min-height: 42px !important;
+    box-sizing: border-box !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    text-align: right !important;
+    white-space: normal !important;
+    padding: 9px 12px !important;
+    margin: 0 !important;
+    border: 0 !important;
+    border-radius: 6px !important;
+    background: transparent !important;
+    color: inherit !important;
+    box-shadow: none !important;
+    font-weight: inherit !important;
+  }
+
+  .top nav button:hover,
+  .top nav button:focus-visible {
+    background: #f1f7e3 !important;
+  }
+}

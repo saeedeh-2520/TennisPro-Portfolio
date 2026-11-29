@@ -1,1 +1,32 @@
-[hidden]{display:none!important}.product-modal{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;padding:18px}.product-modal__backdrop{position:absolute;inset:0;background:#071b32aa}.product-modal__card{position:relative;width:min(620px,100%);max-height:90vh;overflow:auto;background:#fff;border-radius:16px;padding:24px;display:grid;gap:12px;box-shadow:0 20px 60px #0003}.product-modal__card label{display:grid;gap:6px}.product-modal__card input,.product-modal__card textarea{width:100%;padding:10px;border:1px solid #cbd5df;border-radius:8px;font:inherit}.product-modal__card textarea{min-height:80px}.product-modal__card .modal-close{position:absolute;left:12px;top:12px;border:0;background:transparent;font-size:24px;cursor:pointer}.product-modal__card .form-error{color:#b42318}table .danger{padding:7px 10px}
+[hidden]{display:none!important}.product-modal{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;padding:18px}.product-modal__backdrop{position:absolute;inset:0;background:#071b32aa}.product-modal__card{position:relative;width:min(620px,100%);max-height:90vh;overflow:auto;background:#fff;border-radius:16px;padding:24px;display:grid;gap:12px;box-shadow:0 20px 60px #0003}.product-modal__card label{display:grid;gap:6px}.product-modal__card input,.product-modal__card textarea{width:100%;padding:10px;border:1px solid #cbd5df;border-radius:8px;font:inherit}.product-modal__card textarea{min-height:80px}.product-modal__card .modal-close{position:absolute;left:12px;top:12px;border:0;background:transparent;font-size:24px;cursor:pointer}.product-modal__card .form-error{color:#b42318}table .danger{padding:7px 10px}@media (max-width: 600px) {
+  .product-modal {
+    padding: 10px;
+    padding-top: max(10px, env(safe-area-inset-top));
+    padding-bottom: max(10px, env(safe-area-inset-bottom));
+  }
+
+  .product-modal__card {
+    box-sizing: border-box;
+    width: min(360px, 100%);
+    max-height: calc(100vh - 20px);
+    max-height: calc(100dvh - 20px);
+    padding: 52px 14px 16px;
+    gap: 10px;
+    border-radius: 12px;
+  }
+
+  .product-modal__card .form-pair {
+    grid-template-columns: 1fr;
+  }
+
+  .product-modal__card input,
+  .product-modal__card textarea {
+    box-sizing: border-box;
+    min-width: 0;
+  }
+
+  .product-modal__card .modal-close {
+    top: 8px;
+    left: 10px;
+  }
+}
